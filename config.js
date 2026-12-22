@@ -12,7 +12,7 @@ window.QUIZ_CONFIG = {
 
   // --- Supabase (Project Settings > API) ---
   supabaseUrl: 'https://kitfltpaffxlirtpkkdl.supabase.co',
-  supabaseAnonKey: 'sb_publishable_CL4jb6arpHZ6I9WbBKV0cA_KCUdPxiR',
+  supabaseAnonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtpdGZsdHBhZmZ4bGlydHBra2RsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc5MTkzMDcsImV4cCI6MjExMzQ5NTMwN30.80QUbKHEPyA4s4CLUK2vuPbTP82Bc2E8XQOPy2-L9t8',
 
   // --- Google Apps Script (the Web app URL ending in /exec) ---
   appsScriptUrl: 'https://script.google.com/macros/s/YOUR-DEPLOYMENT-ID/exec',
