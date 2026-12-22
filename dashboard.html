@@ -71,7 +71,7 @@ main{padding-block:24px 56px}
 @media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
 .panel h3{font-size:21px;margin:0 0 12px}
 .panel+.panel{margin-top:26px}
-.hb{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 5.5em;gap:8px;align-items:center;margin:5px 0;font-size:15px}
+.hb{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 7.5em;gap:8px;align-items:center;margin:5px 0;font-size:15px}
 .hb .t{background:var(--card);border-radius:6px;height:22px;overflow:hidden;position:relative}
 .hb .t i{display:block;height:100%;background:var(--teal)}
 .hb.miss .t i{background:var(--red)}
@@ -189,7 +189,7 @@ function render(){
   const sel=$('mf').value;
   $('mf').innerHTML=`<option value="">${esc(T('allm'))}</option>`+DIST.map(([en])=>`<option value="${esc(en)}"${en===sel?' selected':''}>${esc(mName(en))}</option>`).join('');
   const list=P.filter(r=>!sel||r.mandal===sel).sort((a,b)=>b.t-a.t).slice(0,100);
-  $('tbl').innerHTML=`<thead><tr><th>${esc(T('name'))}</th><th>${esc(T('district'))}</th><th>${esc(T('role'))}</th><th>${esc(T('pct'))}</th><th>${lang==='te'?'ప్రయత్నాలు':'Attempts'}</th><th>${esc(T('when'))}</th></tr></thead><tbody>`+
+  $('tbl').innerHTML=`<thead><tr><th>${lang==='te'?'పేరు':'Name'}</th><th>${esc(T('district'))}</th><th>${lang==='te'?'రకం':'Type'}</th><th>${esc(T('pct'))}</th><th>${lang==='te'?'ప్రయత్నాలు':'Attempts'}</th><th>${esc(T('when'))}</th></tr></thead><tbody>`+
     list.map(r=>`<tr><td>${esc(r.name)}</td><td>${esc(mName(r.mandal))}</td><td>${esc(UI[lang][r.role]||r.role)}</td><td class="n">${esc(r.score)}/${esc(r.total)} (${esc(r.pct)}%)</td><td class="n">${esc(r.attempts)}</td><td>${r.t?esc(new Date(r.t).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'})):''}</td></tr>`).join('')+'</tbody>';
   if(!n)$('tbl').innerHTML=`<tbody><tr><td>${esc(T('nodata'))}</td></tr></tbody>`;
   $('upd').textContent=T('updated')+' '+new Date().toLocaleTimeString('en-IN',{timeStyle:'short'});

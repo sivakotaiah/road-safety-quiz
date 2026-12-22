@@ -113,6 +113,9 @@ main{padding-block:24px 48px}
 .fb{margin:14px 0;min-height:1.5em;font-weight:600}
 .big{font-size:clamp(56px,10vw,96px);font-weight:800;line-height:1}
 .res{text-align:center;background:var(--card);border-radius:18px;padding:28px}
+.cert{margin:22px 0;padding:16px;border-radius:16px;background:var(--bg);border:2px solid var(--line)}
+.cert h3{margin:0 0 10px}.cert img{width:100%;height:auto;border-radius:8px;box-shadow:0 2px 10px #0003;display:block}
+.cert .row{margin-top:12px}
 .pledge{background:var(--road);color:#fff;border-radius:14px;padding:18px;margin:18px 0;border-left:8px solid var(--yel);text-align:start}
 .rev{display:grid;gap:10px;margin-top:16px;text-align:start}
 .rev div{display:flex;gap:12px;align-items:center;background:var(--bg);border-radius:12px;padding:10px}
@@ -208,10 +211,86 @@ function renderRes(){
   const wrong=z.qs.filter(q=>!isRight(q,q.pick));
   $('qres').innerHTML=`<div class="res"><div>${T('score')}</div><div class="big" style="color:${p>=((window.QUIZ_CONFIG||{}).passPercent||60)?'var(--ok)':'var(--red)'}">${z.score}/${n}</div><h2 style="margin-top:8px">${p>=((window.QUIZ_CONFIG||{}).passPercent||60)?T('pass'):T('fail')}</h2>
   <div class="pledge">${T('pledge')}</div>
+  ${certOK()?`<div class="cert"><h3>${T('certh')}</h3>${z.certUrl?`<img src="${z.certUrl}" alt="${T('certh')}"><div class="row"><button class="btn" id="certdl">${T('certdl')}</button>${canShare(z)?`<button class="btn2" id="certsh">${T('certsh')}</button>`:''}</div>`:`<p class="note">${T('certmk')}</p>`}</div>`:''}
   ${wrong.length?`<h3>${T('review')}</h3><div class="rev">${wrong.map(q=>{const ans=q.opts.find(o=>isRight(q,o));return `<div>${q.k==='s'?box(SG[q.id].s):''}<span>${q.k==='r'?`<b>${L(RG[q.id].q)}</b><br>`:''}✓ ${optText(q,ans)}</span></div>`}).join('')}</div>`:''}
   <p class="note">${z.saved===true?T('saved'):z.saved===false?T('notsaved'):z.saved==='none'?T('practice'):T('saving')}</p>${z.saved===false?`<button class="btn2" id="retry">${T('retry')}</button>`:''}
   <div class="row"><button class="btn" id="again">${T('again')}</button><a class="btn2" href="#flashcards" style="display:flex;align-items:center;padding:0 18px;border-radius:10px;text-decoration:none;color:var(--ink);font-weight:600">${T('study')}</a></div></div>`;
+  if(certOK()&&!z.certUrl&&!z.certBusy)makeCert();
 }
+
+/* certificate */
+const CFG=window.QUIZ_CONFIG||{};
+const certOK=()=>{const z=st.quiz;if(!z||!z.done)return false;const p=Math.round(z.score/z.qs.length*100);return CFG.certificateFor==='none'?false:CFG.certificateFor==='pass'?p>=(CFG.passPercent||60):true};
+const canShare=z=>!!(z.certFile&&navigator.canShare&&navigator.canShare({files:[z.certFile]}));
+const loadImg=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src});
+function wrapText(c,text,x,y,maxW,lh){
+  const words=text.split(' ');let line='',lines=[];
+  for(const w of words){const t=line?line+' '+w:w;if(c.measureText(t).width>maxW&&line){lines.push(line);line=w}else line=t}
+  if(line)lines.push(line);
+  lines.forEach((l,i)=>c.fillText(l,x,y+i*lh));return lines.length;
+}
+async function makeCert(){
+  const z=st.quiz;z.certBusy=true;
+  const te=st.lang==='te',W=2000,H=1414,F='"Anek Telugu","Noto Sans Telugu","Nirmala UI","Gautami",sans-serif';
+  try{await Promise.all(['400','600','800'].map(w=>document.fonts.load(w+' 40px "Anek Telugu"',te?'అఆ':'Aa')))}catch(e){}
+  const logo=await loadImg('logo.jpg');
+  const cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
+  const teal='#0f5e7a',red='#c0392b',ink='#1f2328',gold='#c8962e';
+  c.fillStyle='#fffdf7';c.fillRect(0,0,W,H);
+  // borders
+  c.strokeStyle=teal;c.lineWidth=26;c.strokeRect(30,30,W-60,H-60);
+  c.strokeStyle=gold;c.lineWidth=4;c.strokeRect(70,70,W-140,H-140);
+  // road stripe
+  c.fillStyle='#24282d';c.fillRect(70,H-170,W-140,64);
+  c.fillStyle='#f5b800';for(let x=110;x<W-110;x+=120)c.fillRect(x,H-142,70,8);
+  // signs along stripe
+  const signs=['stop','school','pedcross','speed50','signal','hump'];
+  const imgs=await Promise.all(signs.map(id=>loadImg('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(box(SG[id].s)))));
+  imgs.forEach((im,i)=>{if(im){const x=440+i*122;c.drawImage(im,x,H-262,90,90)}});
+  // logo
+  if(logo){const h=250,w=logo.width/logo.height*h;c.drawImage(logo,W/2-w/2,105,w,h)}
+  c.textAlign='center';c.fillStyle=teal;
+  c.font=`800 ${te?84:92}px ${F}`;c.fillText(T('certtitle'),W/2,455);
+  c.fillStyle=gold;c.fillRect(W/2-230,485,460,5);
+  c.fillStyle=ink;c.font=`400 44px ${F}`;c.fillText(T('certline1'),W/2,570);
+  // name
+  let fs=104;c.font=`800 ${fs}px ${F}`;const nm=st.form.name.trim().slice(0,60);
+  while(c.measureText(nm).width>W-420&&fs>56){fs-=4;c.font=`800 ${fs}px ${F}`}
+  c.fillStyle=red;c.fillText(nm,W/2,690);
+  c.fillStyle='#8a8f96';c.fillRect(W/2-520,720,1040,2);
+  // body
+  const m=DIST.find(x=>x[0]===st.form.dist);const mand=m?(te?m[1]:m[0]):st.form.dist;
+  const p=Math.round(z.score/z.qs.length*100);
+  const body=T(p>=(CFG.passPercent||60)?'certbody':'certbody2').replace('{m}',mand).replace('{s}',z.score+'/'+z.qs.length).replace('{p}',p);
+  c.fillStyle=ink;c.font=`400 46px ${F}`;wrapText(c,body,W/2,800,W-460,66);
+  c.font=`italic 400 38px ${F}`;c.fillStyle=teal;wrapText(c,T('certpledge'),W/2,925,W-520,54);
+  // footer
+  const d=new Date();const ds=d.toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'});
+  c.font=`600 36px ${F}`;c.fillStyle=ink;
+  c.textAlign='left';c.fillText((te?'తేదీ: ':'Date: ')+ds,150,H-322);
+  // signatory block (right)
+  const SX=W-470,te2=(en,tv)=>te&&tv?tv:en;
+  const nmS0=te&&CFG.certificateSignatoryNameTe?CFG.certificateSignatoryNameTe:(CFG.certificateSignatoryName||'');
+  const sig=CFG.certificateSignatureImage?await loadImg(CFG.certificateSignatureImage):null;
+  if(sig){const h=100,w=Math.min(360,sig.width/sig.height*h);c.drawImage(sig,SX-w/2,H-(nmS0?530:470),w,h)}
+  c.strokeStyle='#8a8f96';c.lineWidth=2;c.beginPath();c.moveTo(SX-250,H-360);c.lineTo(SX+250,H-360);c.stroke();
+  c.textAlign='center';c.fillStyle=ink;let sy=H-322;
+  const nmS=te2(CFG.certificateSignatoryName||'',CFG.certificateSignatoryNameTe);
+  if(nmS){c.font=`800 40px ${F}`;c.fillText(nmS,SX,H-378)}
+  c.font=`600 32px ${F}`;c.fillText(te2(CFG.certificateSignatoryTitle||'Chairperson',CFG.certificateSignatoryTitleTe),SX,sy);sy+=40;
+  c.font=`400 28px ${F}`;c.fillText(te2(CFG.certificateSignatoryOrg||'District Road Safety Committee, Krishna District',CFG.certificateSignatoryOrgTe),SX,sy);
+  // id (left, under date)
+  c.textAlign='left';c.font=`400 26px ${F}`;c.fillStyle='#6b7178';c.fillText('ID '+(PID||'').slice(-6).toUpperCase()+'-'+d.getTime().toString(36).slice(-4).toUpperCase(),150,H-280);
+  const blob=await new Promise(r=>cv.toBlob(r,'image/png'));
+  if(blob){
+    const fn='Road-Safety-Certificate-'+nm.replace(/[^A-Za-z0-9\u0C00-\u0C7F]+/g,'-').replace(/^-|-$/g,'')+'.png';
+    z.certUrl=URL.createObjectURL(blob);z.certName=fn;
+    try{z.certFile=new File([blob],fn,{type:'image/png'})}catch(e){}
+  }
+  z.certBusy=false;if(st.quiz===z)renderRes();
+}
+function downloadCert(){const z=st.quiz;const a=document.createElement('a');a.href=z.certUrl;a.download=z.certName;document.body.appendChild(a);a.click();a.remove()}
+async function shareCert(){const z=st.quiz;try{await navigator.share({files:[z.certFile],title:T('certtitle'),text:T('certsharetext')})}catch(e){}}
 function showQuizPart(){
   const z=st.quiz;
   $('qstart').hidden=!!z;$('qrun').hidden=!z||z.done;$('qres').hidden=!z||!z.done;
@@ -258,7 +337,7 @@ $('qrun').onclick=async e=>{
   if(b){const q=z.qs[z.i];if(q.pick!==null)return;q.pick=q.opts[+b.dataset.o];if(isRight(q,q.pick))z.score++;renderQ();return}
   if(e.target.id==='qnext'){if(z.i+1<z.qs.length){z.i++;renderQ()}else{z.done=true;showQuizPart();save()}}
 };
-$('qres').onclick=e=>{if(e.target.id==='retry'){retry();return}if(e.target.id==='again'){st.quiz={qs:build(),i:0,score:0,done:false,saved:null};showQuizPart()}};
+$('qres').onclick=e=>{if(e.target.id==='certdl'){downloadCert();return}if(e.target.id==='certsh'){shareCert();return}if(e.target.id==='retry'){retry();return}if(e.target.id==='again'){st.quiz={qs:build(),i:0,score:0,done:false,saved:null};showQuizPart()}};
 addEventListener('hashchange',route);
 
 $('strip').innerHTML=SIGNS.map(s=>box(s.s)).join('');
