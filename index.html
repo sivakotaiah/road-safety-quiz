@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Krishna District road safety quiz</title>
+<meta name="description" content="A Krishna District bilingual English and Telugu road safety quiz with flashcards of Indian road signs and questions on Andhra Pradesh traffic rules. Players flip sign flashcards, take a 20-question multiple-choice quiz and see their score with a review of mistakes. An organiser results dashboard shows participants, average scores, mandal breakdown and most-missed questions. Similar to a driving licence learner test or road sign trivia game.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anek+Telugu:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#17191c,#eef0f2);--mut:light-dark(#5b6168,#a3a9b0);--card:light-dark(#f3f4f6,#1d2125);--line:light-dark(#dde0e4,#2e3338);--road:#24282d;--red:#d7261e;--blue:light-dark(#1d4fa0,#4f86e0);--yel:#f5b800;--ok:light-dark(#137a3a,#4cc27a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Anek Telugu","Noto Sans Telugu",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0}
+button,select,input{font:inherit;font-size:16px}
+button{cursor:pointer;min-height:44px;border-radius:10px;border:0;padding:0 18px;font-weight:600}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+.btn{background:var(--red);color:#fff}.btn2{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.scroll{overflow-x:auto}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--road);color:#fff;border-bottom:8px dashed var(--yel)}
+.top{display:flex;gap:12px;align-items:center;justify-content:space-between;padding-block:14px;flex-wrap:wrap}
+.brand{display:flex;gap:16px;align-items:center}.brand img{width:clamp(72px,11vw,110px);height:auto;flex:none;background:#fff;border-radius:14px;padding:4px}
+.top h1{font-size:clamp(30px,5vw,48px);font-weight:800}
+.top p{margin:6px 0 0;color:#cfd3d8;max-width:60ch}
+.lang{display:flex;background:#3a3f45;border-radius:12px;padding:4px}
+.lang button{background:none;color:#fff;padding:0 14px}
+.lang button[aria-pressed=true]{background:var(--yel);color:#17191c}
+nav{display:flex;gap:6px;padding-bottom:14px;flex-wrap:wrap}
+nav a{color:#fff;text-decoration:none;padding:10px 18px;border-radius:10px 10px 0 0;font-weight:600;background:#3a3f45;min-height:44px;display:flex;align-items:center}
+nav a.on{background:var(--bg);color:var(--ink)}
+.strip{display:flex;gap:10px;padding-bottom:12px;overflow:hidden}
+.strip svg{width:44px;height:44px;flex:none}
+</style>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <div class="brand">
+        <img id="logo" src="logo.jpg" alt="Krishna District logo">
+        <div>
+        <h1 data-i="title">Krishna District road safety quiz</h1>
+        <p data-i="sub">Learn road signs and traffic rules — National Road Safety Week</p>
+        </div>
+      </div>
+      <div class="lang" role="group" aria-label="Language">
+        <button id="l-en" aria-pressed="true">English</button>
+        <button id="l-te" aria-pressed="false">తెలుగు</button>
+      </div>
+    </div>
+    <div class="strip" id="strip" aria-hidden="true"></div>
+    <nav>
+      <a href="#flashcards" id="t-flashcards" data-i="tcards">Flashcards</a>
+      <a href="#quiz" id="t-quiz" data-i="tquiz">Quiz</a>
+          </nav>
+  </div>
+</header>
+
+<style>
+main{padding-block:24px 48px}
+.view[hidden]{display:none}
+.cats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.cats button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.fc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:stretch}
+@media(max-width:760px){.fc{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border-radius:18px;padding:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:360px;border:2px solid var(--line);cursor:pointer;width:100%;color:var(--ink);font-weight:400}
+.card svg{width:min(240px,60vw);height:auto}
+.card .hint{color:var(--mut);margin-top:14px}
+.ans h2{font-size:clamp(30px,4vw,44px);font-weight:800}
+.ans .alt{color:var(--mut);font-size:20px;margin-top:4px}
+.ans p{max-width:46ch}
+.tag{display:inline-block;padding:4px 12px;border-radius:99px;color:#fff;font-size:14px;font-weight:600;margin-bottom:12px}
+.tag.m{background:var(--red)}.tag.c{background:#c27800}.tag.i{background:var(--blue)}
+.ctl{display:flex;gap:10px;align-items:center;justify-content:center;margin-top:16px}
+.ctl span{color:var(--mut);min-width:70px;text-align:center}
+</style>
+<main class="wrap">
+<section class="view" id="v-flashcards">
+  <div class="cats" id="cats"></div>
+  <div class="fc">
+    <button class="card" id="front" aria-label="Flip card"></button>
+    <div class="card ans" id="back" aria-live="polite"></div>
+  </div>
+  <div class="ctl">
+    <button class="btn2" id="prev" data-i="prev">Previous</button>
+    <span id="pos"></span>
+    <button class="btn" id="next" data-i="next">Next</button>
+  </div>
+</section>
+
+<style>
+.qbox{max-width:760px;margin:0 auto}
+.form{display:grid;gap:14px;background:var(--card);padding:24px;border-radius:18px}
+.form label{display:grid;gap:6px;font-weight:600}
+.form input,.form select{min-height:48px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px}
+.err{color:var(--red);min-height:1.5em;margin:0}
+.bar{height:10px;background:var(--card);border-radius:99px;overflow:hidden;margin:10px 0 20px}
+.bar i{display:block;height:100%;background:var(--yel);transition:width .3s}
+.qhead{display:flex;justify-content:space-between;color:var(--mut)}
+.qsvg{display:flex;justify-content:center;margin:8px 0 14px}.qsvg svg{width:180px;height:180px}
+.qtext{font-size:clamp(22px,3vw,28px);font-weight:800;margin:6px 0 16px}
+.opts{display:grid;gap:10px}
+.opts button{background:var(--card);color:var(--ink);border:2px solid var(--line);text-align:start;padding:10px 16px;font-weight:600;min-height:52px}
+.opts button.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--card))}
+.opts button.bad{border-color:var(--red);background:color-mix(in srgb,var(--red) 15%,var(--card))}
+.fb{margin:14px 0;min-height:1.5em;font-weight:600}
+.big{font-size:clamp(56px,10vw,96px);font-weight:800;line-height:1}
+.res{text-align:center;background:var(--card);border-radius:18px;padding:28px}
+.pledge{background:var(--road);color:#fff;border-radius:14px;padding:18px;margin:18px 0;border-left:8px solid var(--yel);text-align:start}
+.rev{display:grid;gap:10px;margin-top:16px;text-align:start}
+.rev div{display:flex;gap:12px;align-items:center;background:var(--bg);border-radius:12px;padding:10px}
+.rev svg{width:52px;height:52px;flex:none}
+.note{color:var(--mut);font-size:14px;margin-top:14px}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+</style>
+<section class="view qbox" id="v-quiz" hidden>
+  <div id="qstart">
+    <form class="form" id="sform">
+      <h2 data-i="ready">Ready to test yourself?</h2>
+      <label><span data-i="name">Your name</span><input id="f-name" autocomplete="name" maxlength="60"></label>
+      <label><span data-i="district">District</span><select id="f-dist"></select></label>
+      <label><span data-i="role">You are</span><select id="f-role"></select></label>
+      <p class="err" id="ferr"></p>
+      <button class="btn" type="submit" data-i="start">Start quiz (20 questions)</button>
+    </form>
+  </div>
+  <div id="qrun" hidden></div>
+  <div id="qres" hidden></div>
+</section>
+
+</main>
+
+<script src="config.js"></script>
+<script src="data.js"></script>
+<script src="backend.js"></script>
+<script>
+{
+
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let st={lang:'en',ci:0,cat:'all',flip:false,quiz:null,form:{name:'',dist:'',role:'student'}};
+let PID='';
+const T=k=>UI[st.lang][k];
+const L=x=>x[st.lang];
+
+function applyLang(){
+  document.documentElement.lang=st.lang;
+  document.querySelectorAll('[data-i]').forEach(e=>e.textContent=T(e.dataset.i));
+  $('l-en').setAttribute('aria-pressed',st.lang==='en');$('l-te').setAttribute('aria-pressed',st.lang==='te');
+  $('f-dist').innerHTML=`<option value="">${T('pick')}</option>`+DIST.map(([en,te])=>`<option value="${en}"${en===st.form.dist?' selected':''}>${st.lang==='te'?te:en}</option>`).join('');
+  $('f-role').innerHTML=ROLES.map(r=>`<option value="${r}"${r===st.form.role?' selected':''}>${T(r)}</option>`).join('');
+  $('f-name').value=st.form.name;
+  renderCats();renderCard();
+  if(st.quiz)st.quiz.done?renderRes():renderQ();
+}
+
+/* flashcards */
+const list=()=>st.cat==='all'?SIGNS:SIGNS.filter(s=>s.c===st.cat);
+function renderCats(){
+  $('cats').innerHTML=['all','m','c','i'].map(c=>`<button class="btn2" data-c="${c}" aria-pressed="${st.cat===c}">${T(c)}</button>`).join('');
+}
+function renderCard(){
+  const ls=list();st.ci=(st.ci+ls.length)%ls.length;const s=ls[st.ci];
+  $('front').innerHTML=box(s.s)+`<div class="hint">${st.flip?T('flipback'):T('hint')}</div>`;
+  const other=st.lang==='en'?'te':'en';
+  $('back').innerHTML=st.flip?`<span class="tag ${s.c}">${T(s.c)}</span><h2>${s.n[st.lang]}</h2><div class="alt">${s.n[other]}</div><p>${s.d[st.lang]}</p>`:`<h2 style="color:var(--mut)">?</h2><p class="hint">${T('hint')}</p>`;
+  $('pos').textContent=`${st.ci+1} / ${ls.length}`;
+}
+
+/* quiz */
+function build(){
+  const NQ=(window.QUIZ_CONFIG||{}).questions||{signs:8,rules:6,situations:6};
+  const signs=shuf(SIGNS).slice(0,NQ.signs).map(s=>{
+    const same=SIGNS.filter(x=>x.id!==s.id&&x.c===s.c),rest=SIGNS.filter(x=>x.id!==s.id&&x.c!==s.c);
+    const d=shuf(same).slice(0,2).concat(shuf(rest).slice(0,1));
+    return {k:'s',id:s.id,opts:shuf([s.id,...d.map(x=>x.id)])};
+  });
+  const pick=(a,n)=>shuf(a).slice(0,n).map(r=>({k:'r',id:r.id,opts:shuf([0,1,2,3])}));
+  return shuf([...signs,...pick(RULES,NQ.rules),...pick(SIT,NQ.situations)]).map(q=>({...q,pick:null}));
+}
+const qid=q=>(q.k==='s'?'s:':'r:')+q.id;
+const optText=(q,o)=>q.k==='s'?L(SG[o].n):L(RG[q.id].a[o]);
+const isRight=(q,o)=>q.k==='s'?o===q.id:o===0;
+function renderQ(){
+  const z=st.quiz,q=z.qs[z.i],n=z.qs.length;
+  const head=q.k==='s'?`<div class="qsvg">${box(SG[q.id].s)}</div><div class="qtext">${T('qsign')}</div>`:`<span class="tag ${RG[q.id].t==='sit'?'c':'i'}">${T(RG[q.id].t)}</span><div class="qtext">${L(RG[q.id].q)}</div>`;
+  let fb='';
+  if(q.pick!==null){
+    const good=isRight(q,q.pick),ans=q.opts.find(o=>isRight(q,o));
+    const ex=q.k==='r'?' '+L(RG[q.id].x):' '+L(SG[q.id].d);
+    fb=`<p class="fb" style="color:${good?'var(--ok)':'var(--red)'}">${good?T('right'):T('wrongA')+optText(q,ans)}</p><p>${ex}</p><button class="btn" id="qnext">${z.i+1<n?T('nextq'):T('finish')}</button>`;
+  }
+  $('qrun').innerHTML=`<div class="qhead"><span>${T('q')} ${z.i+1} / ${n}</span><span>${z.score} ✓</span></div><div class="bar"><i style="width:${(z.i/n)*100}%"></i></div>${head}<div class="opts">${q.opts.map((o,j)=>{
+    let c='';if(q.pick!==null){if(isRight(q,o))c='good';else if(o===q.pick)c='bad'}
+    return `<button data-o="${j}" class="${c}"${q.pick!==null?' disabled':''}>${optText(q,o)}</button>`}).join('')}</div><div aria-live="polite">${fb}</div>`;
+  $('qnext')?.focus();
+}
+function renderRes(){
+  const z=st.quiz,n=z.qs.length,p=Math.round(z.score/n*100);
+  const wrong=z.qs.filter(q=>!isRight(q,q.pick));
+  $('qres').innerHTML=`<div class="res"><div>${T('score')}</div><div class="big" style="color:${p>=((window.QUIZ_CONFIG||{}).passPercent||60)?'var(--ok)':'var(--red)'}">${z.score}/${n}</div><h2 style="margin-top:8px">${p>=((window.QUIZ_CONFIG||{}).passPercent||60)?T('pass'):T('fail')}</h2>
+  <div class="pledge">${T('pledge')}</div>
+  ${wrong.length?`<h3>${T('review')}</h3><div class="rev">${wrong.map(q=>{const ans=q.opts.find(o=>isRight(q,o));return `<div>${q.k==='s'?box(SG[q.id].s):''}<span>${q.k==='r'?`<b>${L(RG[q.id].q)}</b><br>`:''}✓ ${optText(q,ans)}</span></div>`}).join('')}</div>`:''}
+  <p class="note">${z.saved===true?T('saved'):z.saved===false?T('notsaved'):z.saved==='none'?T('practice'):T('saving')}</p>${z.saved===false?`<button class="btn2" id="retry">${T('retry')}</button>`:''}
+  <div class="row"><button class="btn" id="again">${T('again')}</button><a class="btn2" href="#flashcards" style="display:flex;align-items:center;padding:0 18px;border-radius:10px;text-decoration:none;color:var(--ink);font-weight:600">${T('study')}</a></div></div>`;
+}
+function showQuizPart(){
+  const z=st.quiz;
+  $('qstart').hidden=!!z;$('qrun').hidden=!z||z.done;$('qres').hidden=!z||!z.done;
+  if(z)z.done?renderRes():renderQ();
+}
+async function save(){
+  const z=st.quiz,n=z.qs.length;
+  if(Backend.mode==='none'){z.saved='none';renderRes();return}
+  z.saved=null;renderRes();
+  const row={pid:PID,name:st.form.name.trim().slice(0,60),mandal:st.form.dist,role:st.form.role,lang:st.lang,score:z.score,total:n,
+    pct:Math.round(z.score/n*100),asked:z.qs.map(qid).join(','),wrong:z.qs.filter(q=>!isRight(q,q.pick)).map(qid).join(',')};
+  z.row=row;
+  try{await Backend.submit(row);z.saved=true}catch(e){z.saved=false}
+  renderRes();
+}
+async function retry(){const z=st.quiz;z.saved=null;renderRes();try{await Backend.submit(z.row);z.saved=true}catch(e){z.saved=false}renderRes()}
+
+/* routing */
+function route(){
+  let v=location.hash.slice(1);
+  if(!['flashcards','quiz'].includes(v))v='flashcards';
+  ['flashcards','quiz'].forEach(k=>{$('v-'+k).hidden=k!==v;$('t-'+k).classList.toggle('on',k===v)});
+  if(v==='quiz')showQuizPart();
+}
+
+/* events */
+$('l-en').onclick=()=>{st.lang='en';applyLang()};
+$('l-te').onclick=()=>{st.lang='te';applyLang()};
+$('cats').onclick=e=>{const c=e.target.closest('[data-c]');if(!c)return;st.cat=c.dataset.c;st.ci=0;st.flip=false;renderCats();renderCard()};
+$('front').onclick=()=>{st.flip=!st.flip;renderCard()};
+$('back').onclick=()=>{st.flip=!st.flip;renderCard()};
+$('prev').onclick=()=>{st.ci--;st.flip=false;renderCard()};
+$('next').onclick=()=>{st.ci++;st.flip=false;renderCard()};
+addEventListener('keydown',e=>{if($('v-flashcards').hidden||/INPUT|SELECT/.test(e.target.tagName))return;if(e.key==='ArrowLeft')$('prev').click();if(e.key==='ArrowRight')$('next').click()});
+$('f-name').oninput=e=>st.form.name=e.target.value;
+$('f-dist').onchange=e=>st.form.dist=e.target.value;
+$('f-role').onchange=e=>st.form.role=e.target.value;
+$('sform').onsubmit=e=>{e.preventDefault();
+  if(!st.form.name.trim()||!st.form.dist){$('ferr').textContent=T('needname');return}
+  $('ferr').textContent='';st.quiz={qs:build(),i:0,score:0,done:false,saved:null};showQuizPart()};
+$('qrun').onclick=async e=>{
+  const z=st.quiz;if(!z)return;
+  const b=e.target.closest('[data-o]');
+  if(b){const q=z.qs[z.i];if(q.pick!==null)return;q.pick=q.opts[+b.dataset.o];if(isRight(q,q.pick))z.score++;renderQ();return}
+  if(e.target.id==='qnext'){if(z.i+1<z.qs.length){z.i++;renderQ()}else{z.done=true;showQuizPart();save()}}
+};
+$('qres').onclick=e=>{if(e.target.id==='retry'){retry();return}if(e.target.id==='again'){st.quiz={qs:build(),i:0,score:0,done:false,saved:null};showQuizPart()}};
+addEventListener('hashchange',route);
+
+$('strip').innerHTML=SIGNS.map(s=>box(s.s)).join('');
+
+/* boot */
+try{PID=localStorage.getItem('rsq-pid')||'';if(!PID){PID=Date.now().toString(36)+Math.random().toString(36).slice(2,8);localStorage.setItem('rsq-pid',PID)}
+  const l=localStorage.getItem('rsq-lang');if(l)st.lang=l}catch(e){PID=Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
+const saveLang=()=>{try{localStorage.setItem('rsq-lang',st.lang)}catch(e){}};
+$('l-en').addEventListener('click',saveLang);$('l-te').addEventListener('click',saveLang);
+applyLang();route();
+Backend.flush();
+}
+</script>
+</body>
+</html>

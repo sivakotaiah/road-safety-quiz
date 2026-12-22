@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Krishna District road safety quiz — results</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anek+Telugu:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#17191c,#eef0f2);--mut:light-dark(#5b6168,#a3a9b0);--card:light-dark(#f3f4f6,#1d2125);--line:light-dark(#dde0e4,#2e3338);--road:#24282d;--red:#d7261e;--blue:light-dark(#1d4fa0,#4f86e0);--teal:light-dark(#0f5e7a,#4fb3d4);--yel:#f5b800;--ok:light-dark(#137a3a,#4cc27a)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Anek Telugu","Noto Sans Telugu",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0}
+button,select,input{font:inherit;font-size:16px}
+button{cursor:pointer;min-height:44px;border-radius:10px;border:0;padding:0 16px;font-weight:600}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+.btn{background:var(--red);color:#fff}.btn2{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.scroll{overflow-x:auto}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--road);color:#fff;border-bottom:8px dashed var(--yel)}
+.top{display:flex;gap:16px;align-items:center;justify-content:space-between;padding-block:16px;flex-wrap:wrap}
+.brand{display:flex;gap:18px;align-items:center}
+.brand img{width:clamp(84px,12vw,128px);height:auto;background:#fff;border-radius:14px;padding:4px;flex:none}
+.brand h1{font-size:clamp(28px,4.5vw,46px);font-weight:800}
+.brand p{margin:6px 0 0;color:#cfd3d8}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.lang{display:flex;background:#3a3f45;border-radius:12px;padding:4px}
+.lang button{background:none;color:#fff;padding:0 14px}
+.lang button[aria-pressed=true]{background:var(--yel);color:#17191c}
+.tools .btn2{background:#3a3f45;color:#fff;border:0}
+</style>
+<header>
+  <div class="wrap top">
+    <div class="brand">
+      <img src="logo.jpg" alt="Krishna District logo">
+      <div>
+        <h1 data-i="title">Krishna District road safety quiz</h1>
+        <p><span data-i="tdash">Results</span> · <span id="upd"></span></p>
+      </div>
+    </div>
+    <div class="tools">
+      <div class="lang" role="group" aria-label="Language">
+        <button id="l-en" aria-pressed="true">English</button>
+        <button id="l-te" aria-pressed="false">తెలుగు</button>
+      </div>
+      <button class="btn2" id="refresh" data-i="refresh" hidden>Refresh</button>
+      <button class="btn2" id="lockb" data-i="lock" hidden>Lock</button>
+    </div>
+  </div>
+</header>
+
+<style>
+main{padding-block:24px 56px}
+.gate{max-width:440px;margin:40px auto;background:var(--card);padding:24px;border-radius:18px;display:grid;gap:12px}
+.gate input{min-height:48px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px}
+.err{color:var(--red);margin:0;min-height:1.5em}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:28px}
+.kpi{background:var(--card);border-radius:14px;padding:16px;border-top:5px solid var(--teal)}
+.kpi:nth-child(2){border-color:var(--yel)}.kpi:nth-child(3){border-color:var(--ok)}.kpi:nth-child(5){border-color:var(--red)}
+.kpi b{display:block;font-size:clamp(34px,5vw,50px);font-weight:800;line-height:1.05}
+.kpi span{color:var(--mut)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px}
+@media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.panel h3{font-size:21px;margin:0 0 12px}
+.panel+.panel{margin-top:26px}
+.hb{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 5.5em;gap:8px;align-items:center;margin:5px 0;font-size:15px}
+.hb .t{background:var(--card);border-radius:6px;height:22px;overflow:hidden;position:relative}
+.hb .t i{display:block;height:100%;background:var(--teal)}
+.hb.miss .t i{background:var(--red)}
+.hb.miss{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) 3.5em}
+.hb.zero span:first-child{color:var(--mut)}
+.hb em{font-style:normal;text-align:end;color:var(--mut);font-variant-numeric:tabular-nums}
+.hb svg{width:22px;height:22px;vertical-align:middle;margin-inline-end:6px}
+.days{display:flex;align-items:flex-end;gap:4px;height:150px;border-bottom:1px solid var(--line);padding-top:20px}
+.days div{flex:1;background:var(--yel);border-radius:4px 4px 0 0;position:relative;min-height:2px}
+.days div span{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-size:13px;color:var(--mut)}
+.dlab{display:flex;gap:4px;font-size:13px;color:var(--mut)}.dlab span{flex:1;text-align:center;overflow:hidden}
+.tbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:32px 0 10px}
+.tbar select{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:start;padding:8px;border-bottom:1px solid var(--line)}
+th{color:var(--mut);font-weight:600}
+td.n{font-variant-numeric:tabular-nums}
+.note{color:var(--mut);font-size:14px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<main class="wrap">
+  <form class="gate" id="gate">
+    <h2 data-i="tdash">Results</h2>
+    <label for="key" data-i="key">Dashboard key</label>
+    <input id="key" type="password" autocomplete="current-password">
+    <p class="err" id="gerr"></p>
+    <button class="btn" type="submit" data-i="open">Open dashboard</button>
+  </form>
+  <div id="dash" hidden>
+    <div class="kpis" id="kpis"></div>
+    <div class="grid2">
+      <div>
+        <div class="panel"><h3 data-i="byd">By mandal</h3><div id="mandals"></div></div>
+      </div>
+      <div>
+        <div class="panel"><h3 id="dayh">Players per day</h3><div class="days" id="days"></div><div class="dlab" id="dlab"></div></div>
+        <div class="panel"><h3 data-i="miss">Most-missed questions</h3><div id="missed"></div></div>
+        <div class="panel"><h3 data-i="byr">By participant type</h3><div id="roles"></div></div>
+        <div class="panel"><h3 data-i="bylang">Language used</h3><div id="langs"></div></div>
+      </div>
+    </div>
+    <div class="tbar">
+      <h3 data-i="recent">Latest results</h3>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <select id="mf" aria-label="Mandal"></select>
+        <button class="btn2" id="dl" data-i="dl">Download CSV</button>
+      </div>
+    </div>
+    <div class="scroll"><table class="stack" id="tbl"></table></div>
+    <p class="note" data-i="dashnote"></p>
+  </div>
+</main>
+
+<script src="config.js"></script>
+<script src="data.js"></script>
+<script src="backend.js"></script>
+<script>
+{
+const C=window.QUIZ_CONFIG||{},PASS=C.passPercent||60;
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let lang='en',rows=null,KEY='',timer=null;
+try{lang=localStorage.getItem('rsq-lang')||'en';KEY=sessionStorage.getItem('rsq-key')||''}catch(e){}
+const T=k=>UI[lang][k]||UI.en[k]||k;
+const mName=d=>{const m=DIST.find(x=>x[0]===d);return m?(lang==='te'?m[1]:m[0]):d};
+const SGm=Object.fromEntries(SIGNS.map(s=>[s.id,s]));
+const RGm=Object.fromEntries([...RULES,...SIT].map(r=>[r.id,r]));
+const qName=id=>{const [k,i]=String(id).split(':');return k==='s'?(SGm[i]?SGm[i].n[lang]:i):(RGm[i]?RGm[i].q[lang]:i)};
+const qIcon=id=>{const [k,i]=String(id).split(':');return k==='s'&&SGm[i]?`<svg viewBox="0 0 100 100">${SGm[i].s}</svg>`:''};
+const num=n=>Number(n).toLocaleString('en-IN');
+const hbar=(label,w,val,cls)=>`<div class="hb ${cls||''}"><span>${label}</span><span class="t"><i style="width:${Math.max(w>0?2:0,w)}%"></i></span><em>${val}</em></div>`;
+const when=r=>{const t=r.created_at?new Date(r.created_at).getTime():0;return isNaN(t)?0:t};
+const ymd=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+
+function people(){
+  const m=new Map();
+  (rows||[]).forEach(r=>{const t=when(r),p=m.get(r.pid||r.name);const best=Math.max(p?.best??0,+r.pct||0);
+    if(!p||t>=p.t)m.set(r.pid||r.name,{...r,t,attempts:(p?.attempts??0)+1,best});else{p.attempts++;p.best=best}});
+  return [...m.values()];
+}
+
+function applyLang(){
+  document.documentElement.lang=lang;
+  document.querySelectorAll('[data-i]').forEach(e=>e.textContent=T(e.dataset.i));
+  $('l-en').setAttribute('aria-pressed',lang==='en');$('l-te').setAttribute('aria-pressed',lang==='te');
+  $('dayh').textContent=lang==='te'?'రోజువారీ ప్రయత్నాలు':'Attempts per day';
+  if(rows)render();
+}
+
+function render(){
+  const P=people(),n=P.length,att=rows.length;
+  const avg=n?Math.round(P.reduce((a,r)=>a+(+r.pct||0),0)/n):0,pass=n?Math.round(P.filter(r=>+r.pct>=PASS).length/n*100):0;
+  const byM=new Map(DIST.map(([en])=>[en,{c:0,s:0}]));
+  P.forEach(r=>{const g=byM.get(r.mandal)||{c:0,s:0};g.c++;g.s+=+r.pct||0;byM.set(r.mandal,g)});
+  const covered=[...byM.values()].filter(g=>g.c).length;
+  $('kpis').innerHTML=[[num(n),T('parts')],[avg+'%',T('avg')],[pass+'%',T('passr').replace('60',PASS)],[num(att),T('att')],[covered+' / '+DIST.length,lang==='te'?'పాల్గొన్న మండలాలు':'Mandals taking part']]
+    .map(([b,s])=>`<div class="kpi"><b>${b}</b><span>${esc(s)}</span></div>`).join('');
+  const mm=[...byM].sort((a,b)=>b[1].c-a[1].c),max=Math.max(1,...mm.map(x=>x[1].c));
+  $('mandals').innerHTML=mm.map(([m,g])=>hbar(esc(mName(m)),g.c/max*100,g.c?`${num(g.c)} · ${Math.round(g.s/g.c)}%`:'0',g.c?'':'zero')).join('');
+  // days
+  const dm=new Map();rows.forEach(r=>{const t=when(r);if(t){const k=ymd(t);dm.set(k,(dm.get(k)||0)+1)}});
+  const dk=[...dm.keys()].sort().slice(-14),dmax=Math.max(1,...dk.map(k=>dm.get(k)));
+  $('days').innerHTML=dk.map(k=>`<div style="height:${dm.get(k)/dmax*100}%"><span>${num(dm.get(k))}</span></div>`).join('');
+  $('dlab').innerHTML=dk.map(k=>`<span>${esc(k.slice(8))}/${esc(k.slice(5,7))}</span>`).join('');
+  // missed
+  const ask=new Map(),wr=new Map();
+  P.forEach(r=>{String(r.asked||'').split(',').filter(Boolean).forEach(q=>ask.set(q,(ask.get(q)||0)+1));String(r.wrong||'').split(',').filter(Boolean).forEach(q=>wr.set(q,(wr.get(q)||0)+1))});
+  const miss=[...ask].filter(([,a])=>a>=3||n<30).map(([q,a])=>[q,Math.round((wr.get(q)||0)/a*100)]).sort((a,b)=>b[1]-a[1]).slice(0,10);
+  $('missed').innerHTML=miss.map(([q,p])=>hbar(qIcon(q)+esc(qName(q)),p,p+'%','miss')).join('')||`<p class="note">—</p>`;
+  const grp=k=>{const m=new Map();P.forEach(r=>{const g=m.get(r[k])||{c:0,s:0};g.c++;g.s+=+r.pct||0;m.set(r[k],g)});return [...m].sort((a,b)=>b[1].c-a[1].c)};
+  $('roles').innerHTML=grp('role').map(([r,g])=>hbar(esc(UI[lang][r]||r),g.c/Math.max(1,n)*100,`${num(g.c)} · ${Math.round(g.s/g.c)}%`)).join('');
+  $('langs').innerHTML=grp('lang').map(([l,g])=>hbar(l==='te'?'తెలుగు':'English',g.c/Math.max(1,n)*100,num(g.c))).join('');
+  // table
+  const sel=$('mf').value;
+  $('mf').innerHTML=`<option value="">${esc(T('allm'))}</option>`+DIST.map(([en])=>`<option value="${esc(en)}"${en===sel?' selected':''}>${esc(mName(en))}</option>`).join('');
+  const list=P.filter(r=>!sel||r.mandal===sel).sort((a,b)=>b.t-a.t).slice(0,100);
+  $('tbl').innerHTML=`<thead><tr><th>${esc(T('name'))}</th><th>${esc(T('district'))}</th><th>${esc(T('role'))}</th><th>${esc(T('pct'))}</th><th>${lang==='te'?'ప్రయత్నాలు':'Attempts'}</th><th>${esc(T('when'))}</th></tr></thead><tbody>`+
+    list.map(r=>`<tr><td>${esc(r.name)}</td><td>${esc(mName(r.mandal))}</td><td>${esc(UI[lang][r.role]||r.role)}</td><td class="n">${esc(r.score)}/${esc(r.total)} (${esc(r.pct)}%)</td><td class="n">${esc(r.attempts)}</td><td>${r.t?esc(new Date(r.t).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'})):''}</td></tr>`).join('')+'</tbody>';
+  if(!n)$('tbl').innerHTML=`<tbody><tr><td>${esc(T('nodata'))}</td></tr></tbody>`;
+  $('upd').textContent=T('updated')+' '+new Date().toLocaleTimeString('en-IN',{timeStyle:'short'});
+}
+
+async function load(){
+  try{
+    rows=await Backend.fetchAll(KEY);
+    try{sessionStorage.setItem('rsq-key',KEY)}catch(e){}
+    $('gate').hidden=true;$('dash').hidden=false;$('refresh').hidden=false;$('lockb').hidden=false;
+    render();
+    clearTimeout(timer);timer=setTimeout(load,(C.dashboardRefresh||60)*1000);
+  }catch(e){
+    if(!rows){$('gate').hidden=false;$('gerr').textContent=T('badkey')}
+  }
+}
+
+function csv(){
+  const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+  return ['name,mandal,type,language,score,total,percent,submitted_at,player_id,questions_wrong'].concat((rows||[]).map(r=>[r.name,r.mandal,r.role,r.lang,r.score,r.total,r.pct,r.created_at,r.pid,r.wrong].map(q).join(','))).join('\r\n');
+}
+
+$('gate').onsubmit=e=>{e.preventDefault();KEY=$('key').value.trim();$('gerr').textContent='';load()};
+$('refresh').onclick=load;
+$('lockb').onclick=()=>{try{sessionStorage.removeItem('rsq-key')}catch(e){}location.reload()};
+$('mf').onchange=render;
+$('dl').onclick=()=>{const b=new Blob(['\ufeff'+csv()],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='road-safety-quiz-results.csv';document.body.appendChild(a);a.click();a.remove()};
+$('l-en').onclick=()=>{lang='en';try{localStorage.setItem('rsq-lang',lang)}catch(e){}applyLang()};
+$('l-te').onclick=()=>{lang='te';try{localStorage.setItem('rsq-lang',lang)}catch(e){}applyLang()};
+
+applyLang();
+if(KEY)load();
+}
+</script>
+</body>
+</html>
